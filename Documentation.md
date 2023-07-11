@@ -54,9 +54,9 @@ Exponential Smoothing model for time series data
     ** gamma (float): Smoothing parameter for seasonal component; takes values in (0,1)
     
 #### Methods
-* fit() fit to the given data
+* fit(): fit to the given data
     
-* [predict(h)](#predict(h)) predict the next h values
+* [predict(h)](#predict(h)): predict the next h values
     
 ##### predict(h)
     
@@ -92,9 +92,9 @@ ETS (Error, Trend, Seasonality) model for time series data.
     ** gamma (float): Smoothing parameter for seasonal component; takes values in (0,1)
     
 #### Methods
-* fit() fit to the given data
+* fit(): fit to the given data
     
-* [predict(h,confidence=None)](#predict(h,confidence=None)) predict the next h values
+* [predict(h,confidence=None)](#predict(h,confidence=None)): predict the next h values
     
 ##### predict(h,confidence=None)
     
@@ -113,9 +113,9 @@ ETS (Error, Trend, Seasonality) model for time series data.
 
 * [BoxCox](#preprocessing.BoxCox)
 
-* [standard scaling](#StandardScaling)
+* [StandardScaling](#preprocessing.StandardScaling)
 
-* [min-max scaling](#MinMaxScaling)
+* [MinMaxScaling](#preprocessing.MinMaxScaling)
 
 ### preprocessing.BoxCox: 
     class BoxCox()
@@ -129,14 +129,12 @@ Box-Cox transformation for time series data.
     
 #### Methods
 
-* [transform(data,axis=-1,lambda_values={})](#transform(data,axis=-1,lambda_values={}):) transform the given data
+* [transform(data,axis=-1,lambda_values={})](#transform(data,axis=-1,lambda_values={})): transform the given data
     
-* inverse_transform(self, data, names: list = []) inverse transform the given data
+* [inverse_transform(data,names=[])](#inverse_transform(data,names=[])): inverse transform the given data
     
-##### transform(data,axis=-1,lambda_values={}):
-        
-Transform given data with box-cox method
-
+##### transform(data,axis=-1,lambda_values={})
+ 
     Arguments:
 
     *data (array_like): Time series data to transform
@@ -148,10 +146,8 @@ Transform given data with box-cox method
     
     *transformed (array_like): Transformed data 
         
-##### inverse_transform(self, data, names = []):
+##### inverse_transform(data,names=[])
         
-Inverse transform given data
-
     Arguments:
 
     *data (array_like): Time series data to transform
@@ -159,4 +155,92 @@ Inverse transform given data
     
     Returns:
     
-    *transformed (array_like): Inverse transformed data    
+    *transformed (array_like): Inverse transformed data
+
+### preprocessing.StandardScaling: 
+    class StandardScaling()
+
+Standard scaling for time series data.
+
+    Attributes:
+    
+    *locations (dict): Location values used for the previously transformed data
+    *scales (dict): Scale values used for the previously transformed data
+    *transformed_axis (int): The axis the transformation was made on. One of [-2,-1,0,1].
+    
+#### Methods
+
+* [transform(data,axis=-1,locations={},scales={})](#transform(data,axis=-1,locations={},scales={})): transform the given data
+    
+* [inverse_transform(data,names=[])](#inverse_transform(data,names=[])): inverse transform the given data
+    
+##### transform(data,axis=-1,locations={},scales={})
+ 
+    Arguments:
+
+    *data (array_like): Time series data to transform
+    *axis (int): Axis to perform the transformation on
+    *locations (Optional[dict]): Location values to be used for scaling the data; will be taken as the mean if 
+     not given
+    *scales (Optional[dict]): Scale values to be used for scaling the data; will be taken as the std if not 
+     given
+
+    Returns:
+    
+    *transformed (array_like): Transformed data 
+        
+##### inverse_transform(data,names=[])
+        
+    Arguments:
+
+    *data (array_like): Time series data to transform
+    *names (Optional[list]): Keys for data to inverse transform if partial transformation is desired
+    
+    Returns:
+    
+    *transformed (array_like): Inverse transformed data
+
+### preprocessing.MinMaxScaling: 
+    class MinMaxScaling(feature_range=(0,1))
+
+Min-max scaling for time series data.
+    
+    Parameters:
+    
+    *feature_range (Optional[iterable]): Value bounds for the data to be scaled on
+ 
+    Attributes:
+    
+    *mins (dict): Min. values used for the previously transformed data
+    *maxes (dict): Max. values used for the previously transformed data
+    *lb (float): Lower bound value for the transformed data
+    *ub (float): Upper bound value for the transformed data
+    *transformed_axis (int): The axis the transformation was made on. One of [-2,-1,0,1].
+    
+#### Methods
+
+* [transform(data,axis=-1)](#transform(data,axis=-1)): transform the given data
+    
+* [inverse_transform(data,names=[])](#inverse_transform(data,names=[])): inverse transform the given data
+    
+##### transform(data,axis=-1)
+ 
+    Arguments:
+
+    *data (array_like): Time series data to transform
+    *axis (int): Axis to perform the transformation on
+
+    Returns:
+    
+    *transformed (array_like): Transformed data 
+        
+##### inverse_transform(data,names=[])
+        
+    Arguments:
+
+    *data (array_like): Time series data to transform
+    *names (Optional[list]): Keys for data to inverse transform if partial transformation is desired
+    
+    Returns:
+    
+    *transformed (array_like): Inverse transformed data  
