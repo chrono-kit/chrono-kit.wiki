@@ -1,7 +1,6 @@
 ## chronokit.decomposition : Time series decomposition functions
 
-
-### decomposition.classical_decomposition
+#### decomposition.classical_decomposition
     func classical_decomposition(data, seasonal_period, method = 'add', show = True)
 
 Classical Decomposition for univariate time series data.
@@ -22,7 +21,7 @@ and practice. OTexts, 2014.'.
 
     *trend (array_like): Trend component of the decomposition
     *seasonal (array_like): Seasonal component of the decomposition
-    *reaminder (array_like): Remainders of the decomposition
+    *remainder (array_like): Remainders of the decomposition
 
 ## chronokit.exponential_smoothing : Exponential Smoothing models for univariate time series data
 
@@ -243,4 +242,112 @@ Min-max scaling for time series data.
     
     Returns:
     
-    *transformed (array_like): Inverse transformed data  
+    *transformed (array_like): Inverse transformed data
+
+## chronokit.utils : Utility functions related to time series analysis and forecasting
+
+### utils.vis_utils: Visual utility functions, mainly for plotting
+
+#### vis_utils.plot_decomp(trend, seasonal, remainder, figsize=(12,8), colors=None, style=None)
+
+    func plot_decomp(trend, seasonal, remainder, figsize=(12,8), colors=None, style=None)
+
+Utility function for plotting time series decomposition results
+
+    Arguments:
+
+    *trend (array_like): Trend component of the decomposition
+    *seasonal (array_like): Seasonal component of the decomposition
+    *remainder (array_like): Remainders of the decomposition
+    *figsize (Optional[tuple]): Size of the plot
+    *colors (Optional[iterable]): Colors of the lines/points on the plot
+    *style (Optional[str]): Style of the plot 
+     'https://matplotlib.org/stable/gallery/style_sheets/style_sheets_reference.html'
+
+#### vis_utils.plot_train_test_split(train_data, test_data, val_data=None, figsize=(12,8), title: str =None, colors=None, style=None)
+
+    func plot_train_test_split(train_data, test_data, val_data=None, figsize=(12,8), title: str =None, 
+    colors=None, style=None)
+
+Utility function for plotting train test split
+
+    Arguments:
+
+    *train_data (array_like): Training data of the split
+    *test_data (array_like): Test data of the split
+    *val_data (Optional[array_like]): Val data of the split if data is splitted as train/val/test
+    *figsize (Optional[tuple]): Size of the plot
+    *title (Optional[str]): Title of the plot
+    *colors (Optional[iterable]): Colors of the lines/points on the plot
+    *style (Optional[str]): Style of the plot 
+    'https://matplotlib.org/stable/gallery/style_sheets/style_sheets_reference.html'
+
+#### vis_utils.plot_predictions(y_true, y_pred, bounds=None, pre_vals=None, figsize=(12,8), colors=None, bounds_fill_alpha=0.7, title=None, style=None, metrics=None)
+
+    func plot_predictions(y_true, y_pred, bounds=None, pre_vals=None, figsize=(12,8), colors=None, 
+    bounds_fill_alpha=0.7, title=None, style=None, metrics=None)
+
+Utility function for plotting prediction results of the time series model
+
+    Arguments:
+
+    *y_true (array_like): Ground truth values
+    *y_pred (array_like): Predicted values
+    *bounds (Optional[iterable]): Confidence bounds for the prediction interval
+    *pre_vals (Optional[array_like]): Values that come before the predicted values i.e; last n-points of the 
+    training data
+    *figsize (Optional[tuple]): Size of the plot
+    *colors (Optional[iterable]): Colors of the lines/points on the plot
+    *bounds_fill_alpha (Optional[float]): Alpha for the transparency of the filled values between confidence 
+    bounds
+    *title (Optional[str]): Title of the plot
+    *style (Optional[str]): Style of the plot 
+    'https://matplotlib.org/stable/gallery/style_sheets/style_sheets_reference.html'
+    *metrics (Optional[iterable]): Evaluation metrics to use for the predictions to report on the plot
+
+### utils.evaluation_utils: Utility functions for model evaluation
+
+#### evaluation_utils.mae(y_pred, y_true)
+
+    func mae(y_pred, y_true)
+
+ Mean Absolute Error
+
+    Arguments:
+
+    *y_pred (array_like): Predicted values
+    *y_true (array_like): Ground truth values
+
+    Returns:
+
+    *mae (float): Mean absolute error
+
+#### evaluation_utils.mse(y_pred, y_true)
+
+    func mse(y_pred, y_true)
+
+ Mean Squared Error
+
+    Arguments:
+
+    *y_pred (array_like): Predicted values
+    *y_true (array_like): Ground truth values
+
+    Returns:
+
+    *mse (float): Mean squared error
+
+#### evaluation_utils.rmse(y_pred, y_true)
+
+    func rmse(y_pred, y_true)
+
+ Root Mean Squared Error
+
+    Arguments:
+
+    *y_pred (array_like): Predicted values
+    *y_true (array_like): Ground truth values
+
+    Returns:
+
+    *rmse (float): Root mean squared error
