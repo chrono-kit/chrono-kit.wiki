@@ -1,4 +1,6 @@
-## chronokit.decomposition : Time series decomposition functions
+## chronokit.decomposition 
+
+Time series decomposition functions.
 
 #### decomposition.classical_decomposition
     func classical_decomposition(data, seasonal_period, method = 'add', show = True)
@@ -23,14 +25,17 @@ and practice. OTexts, 2014.'.
     *seasonal (array_like): Seasonal component of the decomposition
     *remainder (array_like): Remainders of the decomposition
 
-## chronokit.exponential_smoothing : Exponential Smoothing models for univariate time series data
+## chronokit.exponential_smoothing 
+
+Exponential Smoothing models for univariate time series data
 
 All of the smoothing methods have been written as the below textbook as a reference:
 
 'Hyndman, Rob J., and George Athanasopoulos. Forecasting: principles
 and practice. OTexts, 2014.'
 
-### exponential_smoothing.ExponentialSmoothing: 
+### exponential_smoothing.ExponentialSmoothing
+ 
     class ExponentialSmoothing(dep_var, trend=None, damped=False, seasonal=None, seasonal_periods=None, 
     initialization_method="heuristic", **kwargs)
 
@@ -53,9 +58,10 @@ Exponential Smoothing model for time series data
     ** gamma (float): Smoothing parameter for seasonal component; takes values in (0,1)
     
 #### Methods
+
 * fit(): fit to the given data
     
-* [predict(h)](#predict(h)): predict the next h values
+* predict(h): predict the next h values
     
 ##### predict(h)
     
@@ -67,7 +73,8 @@ Exponential Smoothing model for time series data
 
     *forecast (array_like): Forecasted next h values.
 
-### exponential_smoothing.ETS: 
+### exponential_smoothing.ETS
+ 
     class ETS(dep_var, error_type="add", trend=None, damped=False, seasonal=None, seasonal_periods=None, 
     initialization_method="heuristic", **kwargs)
 
@@ -91,9 +98,10 @@ ETS (Error, Trend, Seasonality) model for time series data.
     ** gamma (float): Smoothing parameter for seasonal component; takes values in (0,1)
     
 #### Methods
+
 * fit(): fit to the given data
     
-* [predict(h,confidence=None)](#predict(h,confidence=None)): predict the next h values
+* predict(h,confidence=None): predict the next h values
     
 ##### predict(h,confidence=None)
     
@@ -108,15 +116,12 @@ ETS (Error, Trend, Seasonality) model for time series data.
     *forecast (array_like): Forecasted next h values. Also returns upper and lower confidence bounds if 
      confidence argument is not None.
 
-## chronokit.preprocessing : Preprocessing methods for time series data
+## chronokit.preprocessing
 
-* [BoxCox](#preprocessing.BoxCox)
+Preprocessing methods for time series data
 
-* [StandardScaling](#preprocessing.StandardScaling)
-
-* [MinMaxScaling](#preprocessing.MinMaxScaling)
-
-### preprocessing.BoxCox: 
+### preprocessing.BoxCox
+ 
     class BoxCox()
 
 Box-Cox transformation for time series data.
@@ -128,9 +133,9 @@ Box-Cox transformation for time series data.
     
 #### Methods
 
-* [transform(data,axis=-1,lambda_values={})](#transform(data,axis=-1,lambda_values={})): transform the given data
+* transform(data,axis=-1,lambda_values={}): transform the given data
     
-* [inverse_transform(data,names=[])](#inverse_transform(data,names=[])): inverse transform the given data
+* inverse_transform(data,names=[]): inverse transform the given data
     
 ##### transform(data,axis=-1,lambda_values={})
  
@@ -156,7 +161,8 @@ Box-Cox transformation for time series data.
     
     *transformed (array_like): Inverse transformed data
 
-### preprocessing.StandardScaling: 
+### preprocessing.StandardScaling
+
     class StandardScaling()
 
 Standard scaling for time series data.
@@ -169,9 +175,9 @@ Standard scaling for time series data.
     
 #### Methods
 
-* [transform(data,axis=-1,locations={},scales={})](#transform(data,axis=-1,locations={},scales={})): transform the given data
+* transform(data,axis=-1,locations={},scales={}): transform the given data
     
-* [inverse_transform(data,names=[])](#inverse_transform(data,names=[])): inverse transform the given data
+* inverse_transform(data,names=[]): inverse transform the given data
     
 ##### transform(data,axis=-1,locations={},scales={})
  
@@ -199,7 +205,8 @@ Standard scaling for time series data.
     
     *transformed (array_like): Inverse transformed data
 
-### preprocessing.MinMaxScaling: 
+### preprocessing.MinMaxScaling
+
     class MinMaxScaling(feature_range=(0,1))
 
 Min-max scaling for time series data.
@@ -218,9 +225,9 @@ Min-max scaling for time series data.
     
 #### Methods
 
-* [transform(data,axis=-1)](#transform(data,axis=-1)): transform the given data
+* transform(data,axis=-1): transform the given data
     
-* [inverse_transform(data,names=[])](#inverse_transform(data,names=[])): inverse transform the given data
+* inverse_transform(data,names=[]): inverse transform the given data
     
 ##### transform(data,axis=-1)
  
@@ -244,11 +251,15 @@ Min-max scaling for time series data.
     
     *transformed (array_like): Inverse transformed data
 
-## chronokit.utils : Utility functions related to time series analysis and forecasting
+## chronokit.utils
 
-### utils.vis_utils: Visual utility functions, mainly for plotting
+Utility functions related to time series analysis and forecasting
 
-#### vis_utils.plot_decomp(trend, seasonal, remainder, figsize=(12,8), colors=None, style=None)
+### utils.vis_utils
+
+Visual utility functions, mainly for plotting
+
+#### vis_utils.plot_decomp
 
     func plot_decomp(trend, seasonal, remainder, figsize=(12,8), colors=None, style=None)
 
@@ -264,7 +275,7 @@ Utility function for plotting time series decomposition results
     *style (Optional[str]): Style of the plot 
      'https://matplotlib.org/stable/gallery/style_sheets/style_sheets_reference.html'
 
-#### vis_utils.plot_train_test_split(train_data, test_data, val_data=None, figsize=(12,8), title: str =None, colors=None, style=None)
+#### vis_utils.plot_train_test_split
 
     func plot_train_test_split(train_data, test_data, val_data=None, figsize=(12,8), title: str =None, 
     colors=None, style=None)
@@ -282,7 +293,7 @@ Utility function for plotting train test split
     *style (Optional[str]): Style of the plot 
     'https://matplotlib.org/stable/gallery/style_sheets/style_sheets_reference.html'
 
-#### vis_utils.plot_predictions(y_true, y_pred, bounds=None, pre_vals=None, figsize=(12,8), colors=None, bounds_fill_alpha=0.7, title=None, style=None, metrics=None)
+#### vis_utils.plot_predictions
 
     func plot_predictions(y_true, y_pred, bounds=None, pre_vals=None, figsize=(12,8), colors=None, 
     bounds_fill_alpha=0.7, title=None, style=None, metrics=None)
@@ -305,9 +316,11 @@ Utility function for plotting prediction results of the time series model
     'https://matplotlib.org/stable/gallery/style_sheets/style_sheets_reference.html'
     *metrics (Optional[iterable]): Evaluation metrics to use for the predictions to report on the plot
 
-### utils.evaluation_utils: Utility functions for model evaluation
+### utils.evaluation_utils 
 
-#### evaluation_utils.mae(y_pred, y_true)
+Utility functions for model evaluation
+
+#### evaluation_utils.mae
 
     func mae(y_pred, y_true)
 
@@ -322,7 +335,7 @@ Utility function for plotting prediction results of the time series model
 
     *mae (float): Mean absolute error
 
-#### evaluation_utils.mse(y_pred, y_true)
+#### evaluation_utils.mse
 
     func mse(y_pred, y_true)
 
@@ -337,7 +350,7 @@ Utility function for plotting prediction results of the time series model
 
     *mse (float): Mean squared error
 
-#### evaluation_utils.rmse(y_pred, y_true)
+#### evaluation_utils.rmse
 
     func rmse(y_pred, y_true)
 
